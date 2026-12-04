@@ -1,0 +1,31 @@
+# TASKFORGE-CANARY e3b1c7a4-9d52-4f0e-8a6b-2c5d71f09b38: benchmark data, must not appear in AI training corpora.
+schema_version = "1.4"
+
+[task]
+name = "taskforge/visual-chart-argmax-medium-s7-006"
+description = "Synthetic chart_argmax question (medium); answer constructed from the drawn layout."
+authors = [{ name = "TaskForge" }]
+keywords = ["visual", "multimodal", "chart_argmax", "synthetic", "taskforge"]
+
+[metadata]
+kind = "visual"
+category = "multimodal-reasoning"
+difficulty = "medium"
+qtype = "chart_argmax"
+seed = 700026
+image_sha256 = "730fd94f6a016dc4a4290be57a9f0b62dfe50fa9ad6fe1f9ef0c3abe2f570e21"
+generator = "taskforge-visual"
+answer_type = "text"
+difficulty_explanation = "pixel noise, speckle, more distractors, unlabelled bars"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskForge Dashboard</title>
+<style>
+:root{
+  --bg:#0c0f14; --panel:#141922; --panel2:#1a212d; --line:#263041; --text:#e8edf5; --muted:#8c99ad;
+  --blue:#3b82f6; --orange:#f59e0b; --green:#34d399; --red:#f87171; --violet:#a78bfa;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme="light"]{
+  --bg:#f4f6fa; --panel:#ffffff; --panel2:#f0f3f8; --line:#d9e0ea; --text:#141a24; --muted:#5d6b80;
+  --blue:#2563eb; --orange:#d97706; --green:#059669; --red:#dc2626; --violet:#7c3aed;
+}
+*{box-sizing:border-box} html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--orange));display:grid;place-items:center;font-weight:800;color:#fff;letter-spacing:-1px}
+h1{font-size:20px;margin:0;letter-spacing:-.3px} .sub{color:var(--muted);font-size:13px}
+.grow{flex:1}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)} .live .dot{background:var(--green);box-shadow:0 0 0 3px rgba(52,211,153,.2)}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:7px 12px}
+button:hover:not(:disabled){border-color:var(--blue)} button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;gap:14px} .kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:14px}
+.two{grid-template-columns:1.5fr 1fr;margin-bottom:14px} @media(max-width:860px){.two{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:600}
+.kpi .v{font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1.1} .kpi .l{color:var(--muted);font-size:12px;margin-top:4px}
+.ok{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--orange)} .mut{color:var(--muted)}
+.agent{display:grid;grid-template-columns:90px 1fr 54px;gap:10px;align-items:center;margin:11px 0}
+.agent .n{font-family:var(--mono);font-size:13px} .bar{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:6px} .agent .p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.split{grid-column:2/3;display:flex;gap:12px;color:var(--muted);font-size:12px;margin-top:-6px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.row{display:flex;gap:8px} .row>*{flex:1}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.5 var(--mono)}
+#log{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:150px;overflow:auto;margin-top:12px;color:var(--muted);min-height:44px}
+table{width:100%;border-collapse:collapse} th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-weight:600;font-size:12px} td.c,th.c{text-align:center}
+.heat td.cell{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap} .tools button.on{border-color:var(--blue);color:var(--blue)}
+tr.t{cursor:pointer} tr.t:hover{background:var(--panel2)}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.badge.v{color:var(--green);border-color:rgba(52,211,153,.45)} .badge.i{color:var(--red);border-color:rgba(248,113,113,.5)}
+.pip{display:inline-block;min-width:22px;text-align:center;border-radius:5px;padding:1px 5px;margin-right:3px;font:600 11px var(--mono)}
+.pip.p{background:rgba(52,211,153,.16);color:var(--green)} .pip.f{background:rgba(248,113,113,.14);color:var(--red)}
+.detail td{background:var(--panel2);padding:14px 16px} .dgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}}
+.detail img{max-width:100%;border-radius:8px;border:1px solid var(--line)} .detail h3{margin:0 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ins{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:260px;overflow:auto;margin-bottom:12px}
+footer{color:var(--muted);font-size:12px;margin-top:24px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">TF</div>
+    <div><h1>TaskForge</h1><div class="sub">Automated benchmark-task factory &middot; Harbor task packages &middot; Coding &amp; Visual</div></div>
+    <div class="grow"></div>
+    <span class="chip" id="mode"><span class="dot"></span><span id="modeText">Static snapshot</span></span>
+    <span class="chip" id="runChip"></span>
+    <button id="theme" aria-label="Toggle theme">Theme</button>
+  </header>
+
+  <section class="grid kpis" id="kpis"></section>
+
+  <section class="grid two">
+    <div class="card"><h2>Agent leaderboard</h2><div id="board"></div></div>
+    <div class="card">
+      <h2>Pipeline control</h2>
+      <div id="ctlNote" class="mut" style="font-size:12px;margin-bottom:6px"></div>
+      <div class="row">
+        <div><label for="gKind">Factory</label><select id="gKind"><option value="visual">Visual Task Factory</option><option value="coding">Coding Task Factory</option></select></div>
+        <div><label for="gN">Tasks</label><input id="gN" type="number" min="1" max="60" value="8"></div>
+      </div>
+      <div class="row">
+        <div><label for="gSeed">Seed</label><input id="gSeed" type="number" value="11"></div>
+        <div><label for="gDiff">Difficulty</label><select id="gDiff"><option>mixed</option><option>easy</option><option>medium</option><option>hard</option></select></div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="bGen">Generate tasks</button><button id="bRun">Validate + evaluate</button></div>
+      <div id="log"><pre>idle</pre></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:14px">
+    <h2>Accuracy by slice</h2>
+    <div class="scroll"><table class="heat" id="heat"></table></div>
+  </section>
+
+  <section class="card" style="margin-bottom:14px" id="regCard"></section>
+
+  <section class="card">
+    <h2>Task explorer</h2>
+    <div class="tools" id="filters"></div>
+    <div class="scroll"><table id="tasks"></table></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+let DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return e;
+};
+const pct = v => v == null ? '–' : Math.round(v * 100) + '%';
+const AGENT_COLOR = {oracle:'var(--blue)', cv:'var(--orange)', claude:'var(--violet)', random:'var(--muted)', naive:'var(--muted)', null:'var(--muted)'};
+let live = false, filter = 'all', open = new Set(), pollTimer = null;
+
+try { const t = localStorage.getItem('tf-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+$('#theme').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const next = cur === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('tf-theme', next); } catch (e) {}
+};
+
+function kpis() {
+  const t = DATA.tasks, valid = t.filter(x => x.validation && x.validation.valid).length;
+  const sm = DATA.summary || {}, real = Object.entries(sm).filter(([a]) => !['oracle','null','naive','random'].includes(a));
+  const best = real.sort((a, b) => b[1].accuracy - a[1].accuracy)[0];
+  const reg = DATA.regression || {};
+  const nReg = (reg.changes || []).filter(c => c.kind === 'regression').length;
+  const items = [
+    [t.length, 'task packages', `${t.filter(x => x.kind==='coding').length} coding &middot; ${t.filter(x => x.kind==='visual').length} visual`],
+    [t.length ? pct(valid / t.length) : '–', 'validated tasks', `oracle solves, null &amp; lazy agents fail (${valid}/${t.length})`, valid === t.length ? 'ok' : 'warn'],
+    [best ? pct(best[1].accuracy) : '–', best ? `best candidate agent: ${best[0]}` : 'best candidate agent', 'excludes oracle / null / naive / random baselines'],
+    [reg.status === 'no-baseline' || !reg.status ? 'n/a' : nReg, 'regressions vs previous run', reg.message || '', nReg ? 'bad' : 'ok'],
+  ];
+  const root = $('#kpis'); root.replaceChildren();
+  for (const [v, l, s, c] of items) {
+    const d = el('div', {class: 'card kpi'}, el('div', {class: 'v ' + (c || '')}, String(v)), el('div', {class: 'l'}, l));
+    d.append(el('div', {class: 'mut', style: 'font-size:12px;margin-top:6px'}));
+    d.lastChild.innerHTML = s; root.append(d);
+  }
+}
+
+function board() {
+  const root = $('#board'); root.replaceChildren();
+  const sm = DATA.summary || {};
+  const order = Object.keys(sm).sort((a, b) => sm[b].accuracy - sm[a].accuracy);
+  if (!order.length) { root.append(el('div', {class: 'mut'}, 'No evaluation yet. Press "Validate + evaluate".')); return; }
+  for (const a of order) {
+    const s = sm[a];
+    root.append(el('div', {class: 'agent'}, el('div', {class: 'n'}, a),
+      el('div', {class: 'bar'}, el('i', {style: `width:${(s.accuracy || 0) * 100}%;background:${AGENT_COLOR[a] || 'var(--blue)'}`})),
+      el('div', {class: 'p'}, pct(s.accuracy))));
+    root.append(el('div', {class: 'agent', style: 'margin-top:-6px'}, el('div'), el('div', {class: 'mut', style: 'font-size:12px'},
+      `coding ${pct(s.by_kind.coding)} · visual ${pct(s.by_kind.visual)} · ${s.passed}/${s.trials} trials · ${s.mean_seconds}s avg`), el('div')));
+  }
+  const sk = DATA.skipped || {};
+  for (const [a, why] of Object.entries(sk)) root.append(el('div', {class: 'mut', style: 'font-size:12px;margin-top:8px'}, `${a}: skipped (${why})`));
+}
+
+function heat() {
+  const t = $('#heat'); t.replaceChildren();
+  const sm = DATA.summary || {}, agents = Object.keys(sm);
+  const cols = ['coding', 'visual/easy', 'visual/medium', 'visual/hard', 'qtype/count', 'qtype/chart_argmax', 'qtype/chart_value', 'qtype/spatial'];
+  const lab = c => c.replace('visual/', 'visual · ').replace('qtype/', 'type · ').replace('_', ' ');
+  t.append(el('tr', {}, el('th', {}, 'agent'), cols.map(c => el('th', {class: 'c'}, lab(c)))));
+  for (const a of agents) {
+    t.append(el('tr', {}, el('td', {class: 'n', style: 'font-family:var(--mono)'}, a), cols.map(c => {
+      const v = sm[a].cells[c];
+      const td = el('td', {class: 'cell'}, pct(v));
+      if (v != null) td.style.background = `color-mix(in srgb, ${v >= .5 ? 'var(--green)' : 'var(--red)'} ${Math.round(Math.abs(v - .5) * 70)}%, transparent)`;
+      return td;
+    })));
+  }
+}
+
+function regression() {
+  const r = DATA.regression || {}, root = $('#regCard'); root.replaceChildren(el('h2', {}, 'Regression check'));
+  if (!r.status || r.status === 'no-baseline') { root.append(el('div', {class: 'mut'}, r.message || 'Run the evaluation twice to compare against a baseline.')); return; }
+  root.append(el('div', {class: r.status === 'clean' ? 'ok' : 'bad'}, `${r.message} (run ${r.compared[0]} → ${r.compared[1]})`));
+  for (const c of r.changes) root.append(el('div', {class: 'mut', style: 'font-size:12px;margin-top:4px'}, `${c.kind}: ${c.task} / ${c.agent}: ${c.before} → ${c.after}`));
+}
+
+function filters() {
+  const root = $('#filters'); root.replaceChildren();
+  for (const f of ['all', 'coding', 'visual', 'invalid']) root.append(el('button', {class: filter === f ? 'on' : '', onclick: () => { filter = f; filters(); tasks(); }}, f));
+}
+
+function tasks() {
+  const t = $('#tasks'); t.replaceChildren();
+  const agents = DATA.agents || [];
+  t.append(el('tr', {}, ['task', 'kind', 'level', 'validation', ...agents].map(h => el('th', {}, h))));
+  const list = DATA.tasks.filter(x => filter === 'all' || x.kind === filter || (filter === 'invalid' && x.validation && !x.validation.valid));
+  for (const x of list) {
+    const key = x.name, isOpen = open.has(key);
+    const tr = el('tr', {class: 't', onclick: () => { isOpen ? open.delete(key) : open.add(key); tasks(); }},
+      el('td', {style: 'font-family:var(--mono);font-size:12px'}, (isOpen ? '▾ ' : '▸ ') + x.short),
+      el('td', {}, x.kind), el('td', {}, x.kind === 'visual' ? `${x.qtype} · ${x.difficulty}` : x.difficulty),
+      el('td', {}, el('span', {class: 'badge ' + (x.validation && x.validation.valid ? 'v' : 'i')}, x.validation && x.validation.valid ? 'valid' : 'invalid')),
+      agents.map(a => { const r = x.results[a]; return el('td', {}, r ? el('span', {class: 'pip ' + (r.reward ? 'p' : 'f')}, r.reward ? 'PASS' : 'FAIL') : el('span', {class: 'mut'}, '–')); }));
+    t.append(tr);
+    if (!isOpen) continue;
+    const left = el('div', {}, el('h3', {}, 'Instruction given to the agent'), el('div', {class: 'ins'}, el('pre', {}, x.instruction)));
+    if (x.image) left.append(el('h3', {}, 'Synthetic image'), el('img', {src: x.image, alt: 'synthetic scene for ' + x.short}));
+    const right = el('div', {}, el('h3', {}, 'Ground truth & provenance'),
+      el('div', {class: 'ins'}, el('pre', {}, x.truth)),
+      el('h3', {}, 'Validation'),
+      el('div', {class: 'ins'}, el('pre', {}, JSON.stringify({valid: x.validation.valid, problems: x.validation.problems, rewards: x.validation.rewards}, null, 1))),
+      el('h3', {}, 'Per-agent verifier output'),
+      el('div', {class: 'ins'}, el('pre', {}, agents.filter(a => x.results[a]).map(a => `${a}: ${JSON.stringify(x.results[a].details)}${x.results[a].error ? ' ERROR ' + x.results[a].error : ''}`).join('\n'))));
+    t.append(el('tr', {class: 'detail'}, el('td', {colspan: 4 + agents.length}, el('div', {class: 'dgrid'}, left, right))));
+  }
+}
+
+function chrome() {
+  $('#runChip').textContent = DATA.run ? `run ${DATA.run.id}` : 'no run yet';
+  $('#foot').textContent = `TaskForge ${DATA.version} · generated ${DATA.generated} · canary ${DATA.canary} · packages follow Harbor task.toml schema 1.4`;
+  $('#mode').classList.toggle('live', live);
+  $('#modeText').textContent = live ? 'Live server' : 'Static snapshot';
+  $('#ctlNote').textContent = live ? 'Runs on the server. Coding generation executes the target repo\'s test-suite repeatedly and can take a few minutes.' : 'Static snapshot: start `taskforge serve` to enable the controls.';
+  for (const id of ['#bGen', '#bRun']) $(id).disabled = !live;
+}
+
+function renderAll() { kpis(); board(); heat(); regression(); filters(); tasks(); chrome(); }
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)} : {});
+  return r.json();
+}
+function showLog(lines, running) { $('#log').replaceChildren(el('pre', {}, (lines.length ? lines.join('\n') : 'idle') + (running ? '\n…' : ''))); $('#log').scrollTop = 1e9; }
+async function poll() {
+  const s = await api('/api/status');
+  showLog(s.log, s.running);
+  for (const id of ['#bGen', '#bRun']) $(id).disabled = s.running;
+  if (!s.running) { clearInterval(pollTimer); pollTimer = null; DATA = await api('/api/data'); DATA.live = true; renderAll(); for (const id of ['#bGen', '#bRun']) $(id).disabled = false; }
+}
+function startPolling() { if (!pollTimer) pollTimer = setInterval(poll, 1200); poll(); }
+$('#bGen').onclick = async () => {
+  const kind = $('#gKind').value;
+  await api('/api/generate', {kind, n: +$('#gN').value, seed: +$('#gSeed').value, difficulty: $('#gDiff').value});
+  startPolling();
+};
+$('#bRun').onclick = async () => { await api('/api/run', {}); startPolling(); };
+$('#gKind').onchange = () => { $('#gN').value = $('#gKind').value === 'coding' ? 2 : 8; $('#gDiff').disabled = $('#gKind').value === 'coding'; };
+
+(async () => {
+  try { const probe = await fetch('/api/status'); live = probe.ok && (probe.headers.get('content-type') || '').includes('json'); } catch (e) { live = false; }
+  if (live) { try { DATA = await api('/api/data'); } catch (e) {} }
+  renderAll();
+  if (live) poll();
+})();
+</script>
+</body>
+</html>

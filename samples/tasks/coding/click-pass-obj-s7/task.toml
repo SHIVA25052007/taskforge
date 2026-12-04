@@ -1,0 +1,34 @@
+# TASKFORGE-CANARY e3b1c7a4-9d52-4f0e-8a6b-2c5d71f09b38: benchmark data, must not appear in AI training corpora.
+schema_version = "1.4"
+
+[task]
+name = "taskforge/click-pass-obj-s7"
+description = "Re-implement `pass_obj` in click (src/click/decorators.py); 2 target tests, 2626 regression tests."
+authors = [{ name = "TaskForge" }]
+keywords = ["coding", "feature-implementation", "click", "taskforge"]
+
+[metadata]
+kind = "coding"
+category = "programming"
+difficulty = "easy"
+repo_url = "https://github.com/pallets/click"
+baseline_commit = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+target_file = "src/click/decorators.py"
+target_qualname = "pass_obj"
+fail_to_pass_count = 2
+pass_to_pass_count = 2626
+seed = 7
+generator = "taskforge-coding"
+difficulty_explanation = "4-line body removed; 2 behaviour tests must pass without regressing 2626 others."
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

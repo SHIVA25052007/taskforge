@@ -1,0 +1,146 @@
+{
+ "answer": "8",
+ "answer_type": "int",
+ "tolerance": 0,
+ "scene": {
+  "objects": [
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 128,
+    "y": 215,
+    "r": 23
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 116,
+    "y": 83,
+    "r": 30
+   },
+   {
+    "color": "green",
+    "shape": "triangle",
+    "x": 44,
+    "y": 334,
+    "r": 21
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 304,
+    "y": 206,
+    "r": 27
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 464,
+    "y": 247,
+    "r": 28
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 158,
+    "y": 320,
+    "r": 23
+   },
+   {
+    "color": "orange",
+    "shape": "circle",
+    "x": 122,
+    "y": 349,
+    "r": 23
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 131,
+    "y": 279,
+    "r": 27
+   },
+   {
+    "color": "orange",
+    "shape": "square",
+    "x": 448,
+    "y": 315,
+    "r": 26
+   },
+   {
+    "color": "purple",
+    "shape": "square",
+    "x": 74,
+    "y": 151,
+    "r": 24
+   },
+   {
+    "color": "red",
+    "shape": "square",
+    "x": 230,
+    "y": 140,
+    "r": 21
+   },
+   {
+    "color": "purple",
+    "shape": "triangle",
+    "x": 333,
+    "y": 339,
+    "r": 26
+   },
+   {
+    "color": "orange",
+    "shape": "square",
+    "x": 473,
+    "y": 185,
+    "r": 30
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 394,
+    "y": 131,
+    "r": 21
+   },
+   {
+    "color": "purple",
+    "shape": "circle",
+    "x": 283,
+    "y": 252,
+    "r": 20
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 360,
+    "y": 47,
+    "r": 29
+   },
+   {
+    "color": "blue",
+    "shape": "circle",
+    "x": 202,
+    "y": 93,
+    "r": 30
+   },
+   {
+    "color": "green",
+    "shape": "circle",
+    "x": 248,
+    "y": 64,
+    "r": 23
+   },
+   {
+    "color": "yellow",
+    "shape": "circle",
+    "x": 230,
+    "y": 347,
+    "r": 29
+   }
+  ],
+  "target": [
+   "yellow",
+   "square"
+  ]
+ }
+}

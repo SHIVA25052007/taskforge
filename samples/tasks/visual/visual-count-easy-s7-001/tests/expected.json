@@ -1,0 +1,83 @@
+{
+ "answer": "6",
+ "answer_type": "int",
+ "tolerance": 0,
+ "scene": {
+  "objects": [
+   {
+    "color": "purple",
+    "shape": "circle",
+    "x": 128,
+    "y": 337,
+    "r": 20
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 293,
+    "y": 342,
+    "r": 30
+   },
+   {
+    "color": "blue",
+    "shape": "triangle",
+    "x": 204,
+    "y": 250,
+    "r": 27
+   },
+   {
+    "color": "red",
+    "shape": "triangle",
+    "x": 50,
+    "y": 272,
+    "r": 27
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 303,
+    "y": 86,
+    "r": 22
+   },
+   {
+    "color": "purple",
+    "shape": "triangle",
+    "x": 449,
+    "y": 326,
+    "r": 28
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 430,
+    "y": 219,
+    "r": 30
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 337,
+    "y": 154,
+    "r": 24
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 113,
+    "y": 159,
+    "r": 30
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 104,
+    "y": 84,
+    "r": 27
+   }
+  ],
+  "target": [
+   "yellow",
+   "square"
+  ]
+ }
+}

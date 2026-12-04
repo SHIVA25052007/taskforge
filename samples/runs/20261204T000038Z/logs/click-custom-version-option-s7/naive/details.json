@@ -1,0 +1,17 @@
+{
+  "reward": 0,
+  "fail_to_pass": {
+    "passed": 0,
+    "total": 3
+  },
+  "pass_to_pass": {
+    "passed": 2625,
+    "total": 2625
+  },
+  "still_failing": [
+    "tests/test_basic.py::test_custom_version_option[args0]",
+    "tests/test_basic.py::test_custom_version_option[args1]",
+    "tests/test_basic.py::test_custom_version_option_receives_context"
+  ],
+  "regressions": []
+}

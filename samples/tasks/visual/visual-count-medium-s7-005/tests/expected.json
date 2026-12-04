@@ -1,0 +1,76 @@
+{
+ "answer": "4",
+ "answer_type": "int",
+ "tolerance": 0,
+ "scene": {
+  "objects": [
+   {
+    "color": "red",
+    "shape": "triangle",
+    "x": 318,
+    "y": 49,
+    "r": 26
+   },
+   {
+    "color": "purple",
+    "shape": "circle",
+    "x": 122,
+    "y": 192,
+    "r": 22
+   },
+   {
+    "color": "red",
+    "shape": "triangle",
+    "x": 375,
+    "y": 126,
+    "r": 23
+   },
+   {
+    "color": "yellow",
+    "shape": "circle",
+    "x": 281,
+    "y": 151,
+    "r": 24
+   },
+   {
+    "color": "purple",
+    "shape": "circle",
+    "x": 271,
+    "y": 83,
+    "r": 21
+   },
+   {
+    "color": "purple",
+    "shape": "circle",
+    "x": 434,
+    "y": 234,
+    "r": 24
+   },
+   {
+    "color": "yellow",
+    "shape": "square",
+    "x": 76,
+    "y": 51,
+    "r": 29
+   },
+   {
+    "color": "purple",
+    "shape": "circle",
+    "x": 315,
+    "y": 108,
+    "r": 23
+   },
+   {
+    "color": "purple",
+    "shape": "triangle",
+    "x": 213,
+    "y": 169,
+    "r": 29
+   }
+  ],
+  "target": [
+   "purple",
+   "circle"
+  ]
+ }
+}

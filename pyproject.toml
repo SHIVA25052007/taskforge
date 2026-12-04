@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskforge"
+version = "0.1.0"
+description = "Automated benchmark-task factory: Harbor-format coding + visual tasks with execution-based validation"
+requires-python = ">=3.11"
+dependencies = ["pillow>=10.1", "pytest>=8"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.40"]
+
+[project.scripts]
+taskforge = "taskforge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["taskforge*"]
+
+[tool.setuptools.package-data]
+taskforge = ["dashboard.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

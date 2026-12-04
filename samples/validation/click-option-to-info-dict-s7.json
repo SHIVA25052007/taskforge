@@ -1,0 +1,80 @@
+{
+ "valid": true,
+ "problems": [],
+ "rewards": {
+  "oracle": 1,
+  "null": 0,
+  "naive": 0
+ },
+ "details": {
+  "oracle": {
+   "reward": 1,
+   "fail_to_pass": {
+    "passed": 14,
+    "total": 14
+   },
+   "pass_to_pass": {
+    "passed": 2614,
+    "total": 2614
+   },
+   "still_failing": [],
+   "regressions": []
+  },
+  "null": {
+   "reward": 0,
+   "fail_to_pass": {
+    "passed": 0,
+    "total": 14
+   },
+   "pass_to_pass": {
+    "passed": 2614,
+    "total": 2614
+   },
+   "still_failing": [
+    "tests/test_info_dict.py::test_command[Command]",
+    "tests/test_info_dict.py::test_command[Group]",
+    "tests/test_info_dict.py::test_command[Nested Group]",
+    "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments",
+    "tests/test_info_dict.py::test_context",
+    "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_help[None-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]",
+    "tests/test_info_dict.py::test_parameter[Flag Option]",
+    "tests/test_info_dict.py::test_parameter[Option]"
+   ],
+   "regressions": []
+  },
+  "naive": {
+   "reward": 0,
+   "fail_to_pass": {
+    "passed": 0,
+    "total": 14
+   },
+   "pass_to_pass": {
+    "passed": 2614,
+    "total": 2614
+   },
+   "still_failing": [
+    "tests/test_info_dict.py::test_command[Command]",
+    "tests/test_info_dict.py::test_command[Group]",
+    "tests/test_info_dict.py::test_command[Nested Group]",
+    "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments",
+    "tests/test_info_dict.py::test_context",
+    "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_help[None-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]",
+    "tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]",
+    "tests/test_info_dict.py::test_parameter[Flag Option]",
+    "tests/test_info_dict.py::test_parameter[Option]"
+   ],
+   "regressions": []
+  }
+ }
+}

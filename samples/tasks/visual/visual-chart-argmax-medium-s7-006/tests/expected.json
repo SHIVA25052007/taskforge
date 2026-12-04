@@ -1,0 +1,37 @@
+{
+ "answer": "B",
+ "answer_type": "text",
+ "tolerance": 0,
+ "scene": {
+  "bars": [
+   {
+    "label": "A",
+    "value": 90,
+    "x0": 91,
+    "x1": 152,
+    "top": 84
+   },
+   {
+    "label": "B",
+    "value": 100,
+    "x0": 194,
+    "x1": 255,
+    "top": 56
+   },
+   {
+    "label": "C",
+    "value": 30,
+    "x0": 297,
+    "x1": 358,
+    "top": 251
+   },
+   {
+    "label": "D",
+    "value": 10,
+    "x0": 400,
+    "x1": 461,
+    "top": 306
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+# TASKFORGE-CANARY e3b1c7a4-9d52-4f0e-8a6b-2c5d71f09b38: benchmark data, must not appear in AI training corpora.
+schema_version = "1.4"
+
+[task]
+name = "taskforge/visual-count-easy-s7-001"
+description = "Synthetic count question (easy); answer constructed from the drawn layout."
+authors = [{ name = "TaskForge" }]
+keywords = ["visual", "multimodal", "count", "synthetic", "taskforge"]
+
+[metadata]
+kind = "visual"
+category = "multimodal-reasoning"
+difficulty = "easy"
+qtype = "count"
+seed = 700021
+image_sha256 = "b15d2d56cecfa071c0ef2078ec4ada5272388185fc813c1d85d597bd3686ae34"
+generator = "taskforge-visual"
+answer_type = "int"
+difficulty_explanation = "clean render, few distractors, labelled values"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

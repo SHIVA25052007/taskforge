@@ -1,0 +1,1287 @@
+{
+ "run_id": "20261203T235936Z",
+ "time": "2026-12-04T00:00:33+00:00",
+ "agents": [
+  "oracle",
+  "null",
+  "naive"
+ ],
+ "skipped_agents": {},
+ "trials": [
+  {
+   "task": "taskforge/click-custom-version-option-s7",
+   "agent": "oracle",
+   "kind": "coding",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "fail_to_pass": {
+     "passed": 3,
+     "total": 3
+    },
+    "pass_to_pass": {
+     "passed": 2625,
+     "total": 2625
+    },
+    "still_failing": [],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 5.95
+  },
+  {
+   "task": "taskforge/click-custom-version-option-s7",
+   "agent": "null",
+   "kind": "coding",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "fail_to_pass": {
+     "passed": 0,
+     "total": 3
+    },
+    "pass_to_pass": {
+     "passed": 2625,
+     "total": 2625
+    },
+    "still_failing": [
+     "tests/test_basic.py::test_custom_version_option[args0]",
+     "tests/test_basic.py::test_custom_version_option[args1]",
+     "tests/test_basic.py::test_custom_version_option_receives_context"
+    ],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 5.72
+  },
+  {
+   "task": "taskforge/click-custom-version-option-s7",
+   "agent": "naive",
+   "kind": "coding",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "fail_to_pass": {
+     "passed": 0,
+     "total": 3
+    },
+    "pass_to_pass": {
+     "passed": 2625,
+     "total": 2625
+    },
+    "still_failing": [
+     "tests/test_basic.py::test_custom_version_option[args0]",
+     "tests/test_basic.py::test_custom_version_option[args1]",
+     "tests/test_basic.py::test_custom_version_option_receives_context"
+    ],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 5.94
+  },
+  {
+   "task": "taskforge/click-option-to-info-dict-s7",
+   "agent": "oracle",
+   "kind": "coding",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "fail_to_pass": {
+     "passed": 14,
+     "total": 14
+    },
+    "pass_to_pass": {
+     "passed": 2614,
+     "total": 2614
+    },
+    "still_failing": [],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 6.12
+  },
+  {
+   "task": "taskforge/click-option-to-info-dict-s7",
+   "agent": "null",
+   "kind": "coding",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "fail_to_pass": {
+     "passed": 0,
+     "total": 14
+    },
+    "pass_to_pass": {
+     "passed": 2614,
+     "total": 2614
+    },
+    "still_failing": [
+     "tests/test_info_dict.py::test_command[Command]",
+     "tests/test_info_dict.py::test_command[Group]",
+     "tests/test_info_dict.py::test_command[Nested Group]",
+     "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments",
+     "tests/test_info_dict.py::test_context",
+     "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_help[None-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]",
+     "tests/test_info_dict.py::test_parameter[Flag Option]",
+     "tests/test_info_dict.py::test_parameter[Option]"
+    ],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 6.88
+  },
+  {
+   "task": "taskforge/click-option-to-info-dict-s7",
+   "agent": "naive",
+   "kind": "coding",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "fail_to_pass": {
+     "passed": 0,
+     "total": 14
+    },
+    "pass_to_pass": {
+     "passed": 2614,
+     "total": 2614
+    },
+    "still_failing": [
+     "tests/test_info_dict.py::test_command[Command]",
+     "tests/test_info_dict.py::test_command[Group]",
+     "tests/test_info_dict.py::test_command[Nested Group]",
+     "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments",
+     "tests/test_info_dict.py::test_context",
+     "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_help[None-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]",
+     "tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]",
+     "tests/test_info_dict.py::test_parameter[Flag Option]",
+     "tests/test_info_dict.py::test_parameter[Option]"
+    ],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 6.4
+  },
+  {
+   "task": "taskforge/click-pass-obj-s7",
+   "agent": "oracle",
+   "kind": "coding",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "fail_to_pass": {
+     "passed": 2,
+     "total": 2
+    },
+    "pass_to_pass": {
+     "passed": 2626,
+     "total": 2626
+    },
+    "still_failing": [],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 5.87
+  },
+  {
+   "task": "taskforge/click-pass-obj-s7",
+   "agent": "null",
+   "kind": "coding",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "fail_to_pass": {
+     "passed": 0,
+     "total": 2
+    },
+    "pass_to_pass": {
+     "passed": 2626,
+     "total": 2626
+    },
+    "still_failing": [
+     "tests/test_arguments.py::test_subcommand_help",
+     "tests/test_context.py::test_pass_obj"
+    ],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 6.04
+  },
+  {
+   "task": "taskforge/click-pass-obj-s7",
+   "agent": "naive",
+   "kind": "coding",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "fail_to_pass": {
+     "passed": 0,
+     "total": 2
+    },
+    "pass_to_pass": {
+     "passed": 2626,
+     "total": 2626
+    },
+    "still_failing": [
+     "tests/test_arguments.py::test_subcommand_help",
+     "tests/test_context.py::test_pass_obj"
+    ],
+    "regressions": []
+   },
+   "error": "",
+   "seconds": 6.65
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-easy-s7-002",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "C",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-easy-s7-002",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-easy-s7-002",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-hard-s7-010",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "A",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-hard-s7-010",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-hard-s7-010",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-medium-s7-006",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "B",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.04
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-medium-s7-006",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-argmax-medium-s7-006",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.04
+  },
+  {
+   "task": "taskforge/visual-chart-value-easy-s7-003",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "60",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-value-easy-s7-003",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-value-easy-s7-003",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-value-hard-s7-011",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "100",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-value-hard-s7-011",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.04
+  },
+  {
+   "task": "taskforge/visual-chart-value-hard-s7-011",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-value-medium-s7-007",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "60",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-value-medium-s7-007",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-chart-value-medium-s7-007",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-count-easy-s7-001",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "6",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-count-easy-s7-001",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.02
+  },
+  {
+   "task": "taskforge/visual-count-easy-s7-001",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-count-hard-s7-009",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "8",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-count-hard-s7-009",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.02
+  },
+  {
+   "task": "taskforge/visual-count-hard-s7-009",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-count-medium-s7-005",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "4",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-count-medium-s7-005",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-count-medium-s7-005",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-spatial-easy-s7-004",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "yellow circle",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-spatial-easy-s7-004",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-spatial-easy-s7-004",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-spatial-hard-s7-012",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "yellow circle",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-spatial-hard-s7-012",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-spatial-hard-s7-012",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-spatial-medium-s7-008",
+   "agent": "oracle",
+   "kind": "visual",
+   "reward": 1,
+   "details": {
+    "reward": 1,
+    "got": "red circle",
+    "note": ""
+   },
+   "error": "",
+   "seconds": 0.03
+  },
+  {
+   "task": "taskforge/visual-spatial-medium-s7-008",
+   "agent": "null",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "",
+    "note": "no /app/answer.txt written"
+   },
+   "error": "",
+   "seconds": 0.02
+  },
+  {
+   "task": "taskforge/visual-spatial-medium-s7-008",
+   "agent": "naive",
+   "kind": "visual",
+   "reward": 0,
+   "details": {
+    "reward": 0,
+    "got": "0",
+    "note": "wrong answer"
+   },
+   "error": "",
+   "seconds": 0.03
+  }
+ ],
+ "summary": {
+  "naive": {
+   "trials": 15,
+   "passed": 0,
+   "accuracy": 0.0,
+   "by_kind": {
+    "coding": 0.0,
+    "visual": 0.0
+   },
+   "cells": {
+    "coding": 0.0,
+    "visual/easy": 0.0,
+    "qtype/chart_argmax": 0.0,
+    "visual/hard": 0.0,
+    "visual/medium": 0.0,
+    "qtype/chart_value": 0.0,
+    "qtype/count": 0.0,
+    "qtype/spatial": 0.0
+   },
+   "mean_seconds": 1.29,
+   "errors": 0
+  },
+  "null": {
+   "trials": 15,
+   "passed": 0,
+   "accuracy": 0.0,
+   "by_kind": {
+    "coding": 0.0,
+    "visual": 0.0
+   },
+   "cells": {
+    "coding": 0.0,
+    "visual/easy": 0.0,
+    "qtype/chart_argmax": 0.0,
+    "visual/hard": 0.0,
+    "visual/medium": 0.0,
+    "qtype/chart_value": 0.0,
+    "qtype/count": 0.0,
+    "qtype/spatial": 0.0
+   },
+   "mean_seconds": 1.27,
+   "errors": 0
+  },
+  "oracle": {
+   "trials": 15,
+   "passed": 15,
+   "accuracy": 1.0,
+   "by_kind": {
+    "coding": 1.0,
+    "visual": 1.0
+   },
+   "cells": {
+    "coding": 1.0,
+    "visual/easy": 1.0,
+    "qtype/chart_argmax": 1.0,
+    "visual/hard": 1.0,
+    "visual/medium": 1.0,
+    "qtype/chart_value": 1.0,
+    "qtype/count": 1.0,
+    "qtype/spatial": 1.0
+   },
+   "mean_seconds": 1.22,
+   "errors": 0
+  }
+ },
+ "validation": {
+  "taskforge/click-custom-version-option-s7": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "fail_to_pass": {
+      "passed": 3,
+      "total": 3
+     },
+     "pass_to_pass": {
+      "passed": 2625,
+      "total": 2625
+     },
+     "still_failing": [],
+     "regressions": []
+    },
+    "null": {
+     "reward": 0,
+     "fail_to_pass": {
+      "passed": 0,
+      "total": 3
+     },
+     "pass_to_pass": {
+      "passed": 2625,
+      "total": 2625
+     },
+     "still_failing": [
+      "tests/test_basic.py::test_custom_version_option[args0]",
+      "tests/test_basic.py::test_custom_version_option[args1]",
+      "tests/test_basic.py::test_custom_version_option_receives_context"
+     ],
+     "regressions": []
+    },
+    "naive": {
+     "reward": 0,
+     "fail_to_pass": {
+      "passed": 0,
+      "total": 3
+     },
+     "pass_to_pass": {
+      "passed": 2625,
+      "total": 2625
+     },
+     "still_failing": [
+      "tests/test_basic.py::test_custom_version_option[args0]",
+      "tests/test_basic.py::test_custom_version_option[args1]",
+      "tests/test_basic.py::test_custom_version_option_receives_context"
+     ],
+     "regressions": []
+    }
+   }
+  },
+  "taskforge/click-option-to-info-dict-s7": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "fail_to_pass": {
+      "passed": 14,
+      "total": 14
+     },
+     "pass_to_pass": {
+      "passed": 2614,
+      "total": 2614
+     },
+     "still_failing": [],
+     "regressions": []
+    },
+    "null": {
+     "reward": 0,
+     "fail_to_pass": {
+      "passed": 0,
+      "total": 14
+     },
+     "pass_to_pass": {
+      "passed": 2614,
+      "total": 2614
+     },
+     "still_failing": [
+      "tests/test_info_dict.py::test_command[Command]",
+      "tests/test_info_dict.py::test_command[Group]",
+      "tests/test_info_dict.py::test_command[Nested Group]",
+      "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments",
+      "tests/test_info_dict.py::test_context",
+      "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_help[None-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]",
+      "tests/test_info_dict.py::test_parameter[Flag Option]",
+      "tests/test_info_dict.py::test_parameter[Option]"
+     ],
+     "regressions": []
+    },
+    "naive": {
+     "reward": 0,
+     "fail_to_pass": {
+      "passed": 0,
+      "total": 14
+     },
+     "pass_to_pass": {
+      "passed": 2614,
+      "total": 2614
+     },
+     "still_failing": [
+      "tests/test_info_dict.py::test_command[Command]",
+      "tests/test_info_dict.py::test_command[Group]",
+      "tests/test_info_dict.py::test_command[Nested Group]",
+      "tests/test_info_dict.py::test_command_to_info_dict_multiple_arguments",
+      "tests/test_info_dict.py::test_context",
+      "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_help[None-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]",
+      "tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]",
+      "tests/test_info_dict.py::test_parameter[Flag Option]",
+      "tests/test_info_dict.py::test_parameter[Option]"
+     ],
+     "regressions": []
+    }
+   }
+  },
+  "taskforge/click-pass-obj-s7": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "fail_to_pass": {
+      "passed": 2,
+      "total": 2
+     },
+     "pass_to_pass": {
+      "passed": 2626,
+      "total": 2626
+     },
+     "still_failing": [],
+     "regressions": []
+    },
+    "null": {
+     "reward": 0,
+     "fail_to_pass": {
+      "passed": 0,
+      "total": 2
+     },
+     "pass_to_pass": {
+      "passed": 2626,
+      "total": 2626
+     },
+     "still_failing": [
+      "tests/test_arguments.py::test_subcommand_help",
+      "tests/test_context.py::test_pass_obj"
+     ],
+     "regressions": []
+    },
+    "naive": {
+     "reward": 0,
+     "fail_to_pass": {
+      "passed": 0,
+      "total": 2
+     },
+     "pass_to_pass": {
+      "passed": 2626,
+      "total": 2626
+     },
+     "still_failing": [
+      "tests/test_arguments.py::test_subcommand_help",
+      "tests/test_context.py::test_pass_obj"
+     ],
+     "regressions": []
+    }
+   }
+  },
+  "taskforge/visual-chart-argmax-easy-s7-002": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "C",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-chart-argmax-hard-s7-010": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "A",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-chart-argmax-medium-s7-006": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "B",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-chart-value-easy-s7-003": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "60",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-chart-value-hard-s7-011": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "100",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-chart-value-medium-s7-007": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "60",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-count-easy-s7-001": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "6",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-count-hard-s7-009": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "8",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-count-medium-s7-005": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "4",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-spatial-easy-s7-004": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "yellow circle",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-spatial-hard-s7-012": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "yellow circle",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  },
+  "taskforge/visual-spatial-medium-s7-008": {
+   "valid": true,
+   "problems": [],
+   "rewards": {
+    "oracle": 1,
+    "null": 0,
+    "naive": 0
+   },
+   "details": {
+    "oracle": {
+     "reward": 1,
+     "got": "red circle",
+     "note": ""
+    },
+    "null": {
+     "reward": 0,
+     "got": "",
+     "note": "no /app/answer.txt written"
+    },
+    "naive": {
+     "reward": 0,
+     "got": "0",
+     "note": "wrong answer"
+    }
+   }
+  }
+ },
+ "validity_rate": 1.0
+}

@@ -1,0 +1,20 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3358,7 +3358,16 @@
+         .. versionchanged:: 8.3.0
+             Returns ``None`` for the :attr:`flag_value` if it was not set.
+         """
+-        raise NotImplementedError("TaskForge: feature removed: Option.to_info_dict")
++        info_dict = super().to_info_dict()
++        info_dict.update(
++            default=self._hide_unset(self._resolve_lazy_default(self.default)),
++            prompt=self.prompt,
++            is_flag=self.is_flag,
++            flag_value=self.flag_activation_value,
++            count=self.count,
++            hidden=self.hidden,
++        )
++        return info_dict
+ 
+     def get_default(
+         self, ctx: Context, call: bool = True

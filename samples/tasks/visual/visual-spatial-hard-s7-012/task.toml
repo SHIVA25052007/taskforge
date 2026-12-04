@@ -1,0 +1,31 @@
+# TASKFORGE-CANARY e3b1c7a4-9d52-4f0e-8a6b-2c5d71f09b38: benchmark data, must not appear in AI training corpora.
+schema_version = "1.4"
+
+[task]
+name = "taskforge/visual-spatial-hard-s7-012"
+description = "Synthetic spatial question (hard); answer constructed from the drawn layout."
+authors = [{ name = "TaskForge" }]
+keywords = ["visual", "multimodal", "spatial", "synthetic", "taskforge"]
+
+[metadata]
+kind = "visual"
+category = "multimodal-reasoning"
+difficulty = "hard"
+qtype = "spatial"
+seed = 700032
+image_sha256 = "ca90c90d262a18a417074165e92d64d198376aa01bc2e1746bc54ddd2a826d38"
+generator = "taskforge-visual"
+answer_type = "text"
+difficulty_explanation = "heavy noise, touching shapes, vertical jitter, dense distractors"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

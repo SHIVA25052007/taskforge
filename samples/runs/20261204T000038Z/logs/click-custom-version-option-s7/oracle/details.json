@@ -1,0 +1,13 @@
+{
+  "reward": 1,
+  "fail_to_pass": {
+    "passed": 3,
+    "total": 3
+  },
+  "pass_to_pass": {
+    "passed": 2625,
+    "total": 2625
+  },
+  "still_failing": [],
+  "regressions": []
+}

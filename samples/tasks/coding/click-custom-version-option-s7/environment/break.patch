@@ -1,0 +1,26 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -576,22 +576,7 @@
+     .. versionadded:: 8.5.0
+     """
+ 
+-    def show_version(ctx: Context, param: Parameter, value: bool) -> None:
+-        if not value or ctx.resilient_parsing:
+-            return
+-
+-        echo(callback(ctx), color=ctx.color)
+-        ctx.exit()
+-
+-    if not param_decls:
+-        param_decls = ("--version",)
+-
+-    kwargs.setdefault("is_flag", True)
+-    kwargs.setdefault("expose_value", False)
+-    kwargs.setdefault("is_eager", True)
+-    kwargs.setdefault("help", _("Show the version and exit."))
+-    kwargs["callback"] = show_version
+-    return option(*param_decls, **kwargs)
++    raise NotImplementedError("TaskForge: feature removed: custom_version_option")
+ 
+ 
+ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:

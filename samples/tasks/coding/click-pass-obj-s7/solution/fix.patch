@@ -1,0 +1,14 @@
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -38,7 +38,10 @@
+     represents the state of a nested system.
+     """
+ 
+-    raise NotImplementedError("TaskForge: feature removed: pass_obj")
++    def new_func(*args: P.args, **kwargs: P.kwargs) -> R:
++        return f(get_current_context().obj, *args, **kwargs)
++
++    return update_wrapper(new_func, f)
+ 
+ 
+ def make_pass_decorator(

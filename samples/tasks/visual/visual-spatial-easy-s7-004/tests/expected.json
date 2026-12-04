@@ -1,0 +1,49 @@
+{
+ "answer": "yellow circle",
+ "answer_type": "text",
+ "tolerance": 0,
+ "scene": {
+  "objects": [
+   {
+    "color": "red",
+    "shape": "circle",
+    "x": 70,
+    "y": 192,
+    "r": 26
+   },
+   {
+    "color": "yellow",
+    "shape": "circle",
+    "x": 163,
+    "y": 192,
+    "r": 24
+   },
+   {
+    "color": "purple",
+    "shape": "triangle",
+    "x": 256,
+    "y": 192,
+    "r": 29
+   },
+   {
+    "color": "orange",
+    "shape": "square",
+    "x": 349,
+    "y": 192,
+    "r": 29
+   },
+   {
+    "color": "blue",
+    "shape": "square",
+    "x": 442,
+    "y": 192,
+    "r": 27
+   }
+  ],
+  "direction": "right",
+  "target": [
+   "red",
+   "circle"
+  ]
+ }
+}
